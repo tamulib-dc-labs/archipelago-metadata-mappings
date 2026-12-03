@@ -623,7 +623,7 @@ fields:
     type: array[str]
     user info: "A related record, such as a catalog record."
     example: ["https://libcat.tamu.edu/vwebv/holdingsInfo?bibId=4702618"]
-    label: Related Item
+    label: Related Record
   related_resource:
     definition: "A resource (either digital or print) that the resource being described is related to."
     mapping:
@@ -634,7 +634,7 @@ fields:
     type: array[str]
     user info: "A resource (either digital or print) that the resource being described is related to."
     example: ["Contained in: Ortelius, Abraham, 1527-1598. Theatrum orbis terrarum."]
-    label: Related Item
+    label: Related Resource
   related_url:
     definition: "A url to a relevant item, such as the same digital object hosted on another platform."
     mapping:
@@ -646,7 +646,7 @@ fields:
     type: array[str]
     user info: "A url to a relevant item, such as the same digital object hosted on another platform."
     example: ["https://avalon.library.tamu.edu/media_objects/00000005c"]
-    label: Related Item
+    label: Related URL
   related_url_historic:
     definition: "A historic url to a related item."
     mapping:
