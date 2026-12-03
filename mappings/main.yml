@@ -321,7 +321,7 @@ fields:
         dc: dc:publisher
         qdc: dcterms:publisher
         mods: <note displayLabel="Digital publisher">
-    min: 1
+    min: 0
     type: array[str]
     user info: "An entity responsible for making the digital resource available."
     example: ["Texas A & M University. Libraries"]
@@ -623,6 +623,17 @@ fields:
     type: array[str]
     user info: "A related record, such as a catalog record."
     example: ["https://libcat.tamu.edu/vwebv/holdingsInfo?bibId=4702618"]
+    label: Related Item
+  related_resource:
+    definition: "A resource (either digital or print) that the resource being described is related to."
+    mapping:
+      OAI:
+        dc: dc:relation
+        mods: <relatedItem type="host"><location><url>
+    min: 0
+    type: array[str]
+    user info: "A resource (either digital or print) that the resource being described is related to."
+    example: ["Contained in: Ortelius, Abraham, 1527-1598. Theatrum orbis terrarum."]
     label: Related Item
   related_url:
     definition: "A url to a relevant item, such as the same digital object hosted on another platform."
