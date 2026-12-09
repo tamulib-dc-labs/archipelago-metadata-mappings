@@ -490,18 +490,10 @@ fields:
     example: 133 x 80
     label: Image Dimension
   index:
-    definition: "For an item in the Cervantes Collection, this is a value indicating what kind of broad genre category it falls under."
-    mapping:
-        OAI:
-          dc: dc:type
-          qdc: dcterms:type
-          mods: <genre>
-        facet: 
-          field: Genre
-          jmes: 'index[]'
+    definition: "For an item in the Cervantes Collection, this is a value indicating what kind of Cervantes-specific genre it falls under."
     min: 0
     type: str
-    user info: "For an item in the Cervantes Collection, this is a value indicating what kind of broad genre category it falls under. Only use for Cervantes Collection."
+    user info: "For an item in the Cervantes Collection, this is a value indicating what kind of Cervantes-specific genre it falls under. Only use for Cervantes Collection."
     example: Adaptations
     label: Index
   ismemberof:
