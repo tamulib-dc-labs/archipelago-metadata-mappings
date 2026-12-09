@@ -91,6 +91,13 @@ fields:
     user info: "A class of agents for whom the resource is intended or useful."
     example: ["Graduate", "Undergraduate"]
     label: Audience
+  chapter:
+    definition: "The chapter from which an item in the Cervantes Collection was selected from."
+    min: 0
+    type: str
+    user info: "The chapter from which an item in the Cervantes Collection was selected from. Only use for Cervantes Collection."
+    example: Chapter 14
+    label: Chapter
   classification:
     definition: "A designation applied to a resource that indicates the subject by applying a formal system of coding and organizing resources according to subject areas."
     mapping:
@@ -127,6 +134,25 @@ fields:
     user info: "The collecting area to which a digital resource and/or corresponding physical item belong."
     example: ["Cushing Library. Children's Collection"]
     label: Collecting Area
+  color:
+    definition: "The color of an item in the Cervantes Collection."
+    min: 0
+    type: str
+    user info: "The color of an item in the Cervantes Collection. Only use for Cervantes Collection."
+    example: Black and white
+    label: Color
+  commentary:
+    definition: "Scholarly notes about an item in the Cervantes Collection."
+    mapping:
+        OAI:
+          dc: dc:description
+          qdc: dcterms:description
+          mods: <note>
+    min: 0
+    type: array[str]
+    user info: "Scholarly notes about an item in the Cervantes Collection. Only use for Cervantes Collection."
+    example: ["The barber, wearing a basin on his head (Mambrino's helmet), throws himself from his mule on the ground to avoid don Quixote's attack.","Sancho observes the scene mounted on his donkey.", "In Cervantes' text it is said: 'y en esto comenzó a llover un poco' (21:1); Houghton has increased that rain, creating a good aesthetic effect.", "Drawing and engraving are excellent."]
+    label: Commentary
   coordinates:
     description: "Human readable spatial characteristics of the resource as represented by coordinates. Not machine actionable."
     mapping:
@@ -288,7 +314,7 @@ fields:
     user info: "An account of the resource, not including abstract/summary or table of contents."
     example: ["Inscription on item: Architectural Detail Photo #; This item was part of an exhibit,  'Texas A&M during the Great Depression,' shown in Cushing Memorial Library from August 31, 2018 through February 22, 2019.; Cushing Memorial Library and Archives; Remstar #3"]
     label: Description
-  digital_exhibit: # if ADO does not have this field already, it needs to be created
+  digital_exhibit:
     definition: "The parent digital collection or exhibit if it is hosted outside Archipelago."
     note: "We're currently thinking this will be a json object with value / url in main.yml."
     mapping:
@@ -441,6 +467,43 @@ fields:
     user info: "An unambiguous reference to the resource within a given context."
     example: [{"value": "5406", "authority": "local"}, {"value": "12306", "authority": "local"}]
     label: Identifier
+  illustration_type:
+    definition: "For an item in the Cervantes Collection, this is the type of illustration that the item is."
+    mapping:
+        OAI:
+          dc: dc:genre
+          qdc: dcterms:genre
+          mods: <genre>
+        facet: 
+          field: Genre/Form
+          jmes: 'illustration_type[]'
+    min: 0
+    type: array[str]
+    user info: "For an item in the Cervantes Collection, this is the type of illustration that the item is. Only use for Cervantes Collection."
+    example: ["Chapter illustration", "Frontispiece"]
+    label: Illustration Type
+  image_dimension:
+    definition: "For an item in the Cervantes Collection, this is the dimensions of the image."
+    min: 0
+    type: str
+    user info: "For an item in the Cervantes Collection, this is the dimensions of the image. Only use for Cervantes Collection."
+    example: 133 x 80
+    label: Image Dimension
+  index:
+    definition: "For an item in the Cervantes Collection, this is a value indicating what kind of broad genre category it falls under."
+    mapping:
+        OAI:
+          dc: dc:type
+          qdc: dcterms:type
+          mods: <genre>
+        facet: 
+          field: Genre
+          jmes: 'index[]'
+    min: 0
+    type: str
+    user info: "For an item in the Cervantes Collection, this is a value indicating what kind of broad genre category it falls under. Only use for Cervantes Collection."
+    example: Adaptations
+    label: Index
   ismemberof:
     definition: "The Archipelago node_uuid of the Collection the item is a part of."
     mapping:
@@ -498,6 +561,13 @@ fields:
     user info: "A language of the resource."
     example: ["eng"]
     label: Language
+  library:
+    definition: "The library in which an item in the Cervantes Collection is being held."
+    min: 0
+    type: str
+    user info: "The library in which an item in the Cervantes Collection is being held. Only use for Cervantes Collection."
+    example: TAMU
+    label: Library
   local_department:
     definition: "A&M department the item pertains to."
     mapping:
@@ -556,6 +626,32 @@ fields:
     user info: "An entity responsible for making the original resource available."
     example: ["E.C. Kropp Co."]
     label: Original Publisher
+  page_dimension:
+    definition: "For an item in the Cervantes Collection, this is the dimensions of the page."
+    mapping:
+        OAI:
+          dc: dc:format
+          qdc: dcterms:extent
+          mods: <physicalDescription><extent>
+    min: 0
+    type: str
+    user info: "For an item in the Cervantes Collection, this is the dimensions of the page. Only use for Cervantes Collection."
+    example: 200 x 135
+    label: Page Dimension
+  page_number:
+    definition: "For an item in the Cervantes Collection, this is the page number the item has in its original, physical publication."
+    min: 0
+    type: str
+    user info: "For an item in the Cervantes Collection, this is the page number the item has in its original, physical publication. Only use for Cervantes Collection."
+    example: f.p. 240
+    label: Page Number
+  part:
+    definition: "For an item in the Cervantes Collection, this is the part in the original, physical publication where the item can be found."
+    min: 0
+    type: str
+    user info: "For an item in the Cervantes Collection, this is the part in the original, physical publication where the item can be found. Only use for Cervantes Collection."
+    example: Part II, Madrid 1615
+    label: Part
   physical_collection:
     definition: "The physical collection from which the item was digitized."
     mapping:
@@ -702,6 +798,13 @@ fields:
     user info: "The order an ADO appears in within a CreativeWorkSeries."
     example: "4"
     label: Sequence Id
+  size:
+    definition: "The size of an item in the Cervantes Collection."
+    min: 0
+    type: str
+    user info: "The size of an item in the Cervantes Collection. Only use for Cervantes Collection."
+    example: 4to
+    label: Size
   sponsorship:
     definition: "An agent that sponsored creation of the resource."
     mapping:
@@ -767,6 +870,21 @@ fields:
     user info: "A list of subunits of the resource."
     example: ["A. VETERINARY SCIENCE BLDG (1. Public Health, 2. Microbiology, 3. Physiology, 4. Anatomy) -- B. ADMINISTRATION BLDG. (1. College Admin. Offices and Library. 2. Pathology 3. Parasitology) --C. HOSPITAL, MEDICINE & SURGERY (1. Small Animal Clinic, 2. Large Animal Clinic, 3. Stables, 4. Feed Storage) -- D. SITE OF STATE DIAGNOSTIC LAB. (Future site of TVMDL, Texas Veterinary Medical Diagnostic Lab) -- E. LABORATORY ANIMAL BLDG. (Vivarium III) -- F. VETERINARY RESEARCH FARM -- G. toxicology laboratory ( U.S.D.A.) -- H. INSTITUTE OF TROPICAL VETERINARY MEDICINE AND ANIMAL ARIAL DRUG TOXICITY TESTING LABORATORY -- I. TEXAS FEVER BARN ( SITE OF DR. MARK FRANCIS' RESEARCH WITH PIROPLASMOSIS) -- J. VIRUS RESEARCH LABORATORY -- K. WILDLIFE DISEASE RESEARCH CENTER"]
     label: Table of Contents
+  technique:
+    definition: "The technique used to create the analog version of an item in the Cervantes Collection."
+    mapping:
+        OAI:
+          dc: dc:genre
+          qdc: dcterms:genre
+          mods: <genre>
+        facet: 
+          field: Genre/Form
+          jmes: 'technique[]'
+    min: 0
+    type: array[str]
+    user info: "The technique used to create the analog version of an item in the Cervantes Collection. Only use for Cervantes Collection."
+    example: ["Wood engraving or Xylography"]
+    label: Technique
   temporal_subject:
     definition: "Temporal characteristics or subjects of the resource."
     mapping:
@@ -821,6 +939,13 @@ fields:
     user info: "The worktype Archipelago uses to display the ADO."
     example: "Image"
     label: ADO Type
+  volume:
+    definition: "The volume in a series that an item in the Cervantes Collection is associated with."
+    min: 0
+    type: str
+    user info: "The volume in a series that an item in the Cervantes Collection is associated with. Only use for Cervantes Collection."
+    example: II (part I)
+    label: Volume
   Image:
     definition: "Filename(s) of media"
     min: 0
