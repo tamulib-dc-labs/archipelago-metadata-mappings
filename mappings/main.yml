@@ -467,6 +467,13 @@ fields:
     user info: "An unambiguous reference to the resource within a given context."
     example: [{"value": "5406", "authority": "local"}, {"value": "12306", "authority": "local"}]
     label: Identifier
+  illustration:
+    definition: "Description of the illustrations in a Cervantes item."
+    min: 0
+    type: array[str]
+    user info: "Description of the illustrations in a Cervantes item. Only use for Cervantes Collection."
+    example: ["1 frontispiece and 4 chapter illustrations; all unsigned.", "First edition of the Quixote published with a set of chapter illustrations."]
+    label: Illustration
   illustration_type:
     definition: "For an item in the Cervantes Collection, this is the type of illustration that the item is."
     mapping:
