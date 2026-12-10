@@ -474,6 +474,13 @@ fields:
     user info: "Description of the illustrations in a Cervantes item. Only use for Cervantes Collection."
     example: ["1 frontispiece and 4 chapter illustrations; all unsigned.", "First edition of the Quixote published with a set of chapter illustrations."]
     label: Illustration
+  illustration_number:
+    definition: "For an item in the Cervantes Collection, this is a number assigned to a specific illustration."
+    min: 0
+    type: array[str]
+    user info: "For an item in the Cervantes Collection, this is a number assigned to a specific illustration. Only use for Cervantes Collection."
+    example: ["1"]
+    label: Illustration Number
   illustration_type:
     definition: "For an item in the Cervantes Collection, this is the type of illustration that the item is."
     mapping:
