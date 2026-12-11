@@ -275,6 +275,13 @@ fields:
       user info: "Date the digital version of the resource was first created (in Fedora, OAKTrust, Avalon, or Archipelago). This may be fedora:created or dc.date.accessioned. Do not put the date of Archipelago ingest for ADOs migrated from another repository."
       example: "2019-05-13T20:23:22.608000+00:00"
       label: Date Available Online
+  date_original:
+    definition: "For an item in the Cervantes Collection, this is the date of the original work if the cataloged work is a facsimile."
+    min: 0
+    type: str
+    user info: "For an item in the Cervantes Collection, this is the date of the original work if the cataloged work is a facsimile. Only use for Cervantes Collection."
+    example: 1533
+    label: date_original
   date_issued:
     definition: "Date of formal issuance of the resource."
     mapping:
@@ -506,9 +513,9 @@ fields:
   index:
     definition: "For an item in the Cervantes Collection, this is a value indicating what kind of Cervantes-specific genre it falls under."
     min: 0
-    type: str
+    type: str, array[string]
     user info: "For an item in the Cervantes Collection, this is a value indicating what kind of Cervantes-specific genre it falls under. Only use for Cervantes Collection."
-    example: Adaptations
+    example: [{"general": "Don Quixote", "specific": "Sources"}]
     label: Index
   ismemberof:
     definition: "The Archipelago node_uuid of the Collection the item is a part of."
@@ -714,6 +721,13 @@ fields:
     user info: "A statement of any changes in ownership and custody of the resource since its creation that are significant for its authenticity, integrity, and interpretation."
     example: ["This nineteenth century photograph is an 'Ebay' purchase made by librarian Trenton Boyd and donated to the Medical Sciences Library."]
     label: Provenance
+  reference:
+    definition: "For an item in the Cervantes Collection, this is the source of the item."
+    min: 0
+    type: str
+    user info: "For an item in the Cervantes Collection, this is the source of the item. Only use for Cervantes Collection."
+    example: ["RÍO Y RICO, Gabriel Martín del. Catálogo bibliográfico de la sección de Cervantes de la Biblioteca Nacional. Madrid: Tipografía de la Revista de Archivos, Bibliotecas y Museos, 1930. 170", "RIUS, Leopoldo. Bibliografía crítica de las obras de Miguel de Cervantes Saavedra. Barcelona: Fidel Giró y J. Oliva, 1895-1899. 3 vols. 198", "SUÑÉ BENAGES, J. and J. Suñé Fonbuena. Bibliografía crítica de ediciones del Quijote, 1605-1917. Barcelona: Editorial Perelló, 1917. 183", "PALAU Y DULCET, Antonio. Bibliografía de don Miguel de Cervantes Saavedra. Barcelona: Palau; Madrid: Asociación de Libreros, 1950. 52135", "Catálogo de la colección cervantina de la Biblioteca Nacional. Ediciones del Quijote en castellano. Pilar Egoscozábal Carrasco, Coord. Madrid: Biblioteca Nacional. 161"]
+    label: Reference
   related_record:
     definition: "A related record, such as a catalog record."
     mapping:
